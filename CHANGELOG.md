@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0-rc.2
+
+- Preserve Windows reserved-name checks on Python 3.15 on all hosts.
+
 ## 1.1.0-rc.1
 
 - Preserve relative DEVLOG links through rotation and retain archived originals during repair.

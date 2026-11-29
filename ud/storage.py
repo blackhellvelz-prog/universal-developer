@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
+import ntpath
 import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
@@ -57,8 +58,15 @@ def unique():
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:12]
 
 
+def windows_reserved(name):
+    # Apply Windows filename rules even when validating memory on a POSIX host.
+    if hasattr(ntpath, "isreserved"):
+        return ntpath.isreserved(name)
+    return PureWindowsPath(name).is_reserved()
+
+
 def key(value):
-    if not isinstance(value, str) or not ID.fullmatch(value) or PureWindowsPath(value).is_reserved():
+    if not isinstance(value, str) or not ID.fullmatch(value) or windows_reserved(value):
         raise Error("Invalid identifier.")
     return value
 
@@ -83,7 +91,7 @@ def safe_under(root, rel):
     name = str(rel).replace("\\", "/")
     parts = PurePosixPath(name).parts
     if (not parts or any(part in {"..", "/"} or ":" in part or part.endswith((".", " "))
-                         or PRIVATE.search(part) or PureWindowsPath(part).is_reserved() for part in parts)):
+                         or PRIVATE.search(part) or windows_reserved(part) for part in parts)):
         raise Error("Unsafe or private path.")
     current = root
     for part in parts:
