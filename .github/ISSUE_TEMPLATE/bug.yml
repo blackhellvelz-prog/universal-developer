@@ -1,0 +1,31 @@
+name: Bug report
+description: Report an unexpected runtime, installation, or compatibility result.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed and expected behavior
+      description: Describe the smallest incorrect result and what should happen.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: UD version, client version, and operating system
+      placeholder: UD version or commit, client version, OS and Python
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include commands, fixture inputs, and relevant exit status. Remove secrets and private transcripts.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence and limitations
+      description: State whether a real client or a synthetic hook input was used.

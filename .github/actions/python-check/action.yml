@@ -1,0 +1,23 @@
+name: Check Universal Developer
+description: Verify the selected revision and run the release gate.
+inputs:
+  python-version:
+    description: Python version to test
+    required: true
+  expected-revision:
+    description: Commit to test
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Run source, tests, and distribution checks
+      shell: bash
+      env:
+        UD_CI_EXPECTED_REVISION: ${{ inputs.expected-revision }}
+      run: python -B tools/check_release.py
+    - name: Check the pull-request reporting workflow
+      shell: bash
+      run: node --test .github/tests/pr-status.test.cjs

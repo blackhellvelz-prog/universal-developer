@@ -1,0 +1,23 @@
+name: Feature request
+description: Describe a missing behavior and how to verify its benefit.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Development problem
+      description: Explain the workflow and what is currently difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Proposed result and acceptance check
+      description: Describe observable behavior and important compatibility or resource limits.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround or alternatives

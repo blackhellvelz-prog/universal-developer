@@ -1,0 +1,12 @@
+{
+  "gamedev": "Verify the playable path in an isolated build. Record exact engine version, controls, expected state transitions, and real runtime evidence. Inspect rendered frames where graphics matter.",
+  "modding": "Record exact game and loader versions. Preserve original files and saves. Verify a vertical slice in the actual local test profile and report build and runtime evidence.",
+  "web": "Exercise the feature at its normal route. Check request failures, browser behavior, keyboard access, and responsive layouts that the change affects.",
+  "desktop": "Verify normal launch, persistence across restart, filesystem boundaries, and supported operating systems on the packaged application.",
+  "mobile": "Check the actual target runtime or emulator, permissions, lifecycle restoration, and packaged launch. Record device and OS.",
+  "backend": "Verify the public contract, malformed requests, concurrency and storage invariants affected by the task. Use isolated data.",
+  "ai-ml": "Pin data, seeds and model versions. Keep evaluation and training splits separate. Report repeatable measurements and resource use.",
+  "automation": "Verify the scheduled or manual entry point, duplicate delivery, retries, and resume after interruption. Record side effects.",
+  "assets": "Verify import settings and rendered output in the target runtime. Compare scale, colors, animation and quality against approved references.",
+  "migration": "Measure parity with the old entry point, retain source and backups, rehearse on a copy, and test rollback before migrating live data."
+}
